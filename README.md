@@ -1,68 +1,69 @@
-# Material Request System
+# Material Request Management System
 
-Sistem informasi pengajuan dan approval permintaan barang (Material Request) berbasis web dengan alur kerja multi-level (karyawan → supervisor → manager → gudang → purchasing).
+Aplikasi berbasis web untuk mengelola permintaan material/barang oleh karyawan serta monitoring stok barang secara terintegrasi.
 
-## Fitur
+## Fitur Utama
 
-- **Multi-level Approval** — Karyawan membuat MR, Supervisor mereview, Manager menyetujui anggaran
-- **Validasi Stok Otomatis** — Gudang memproses MR; jika stok cukup otomatis dikurangkan, jika tidak cukup dibuat Purchase Requisition
-- **Riwayat Stok** — Setiap mutasi barang tercatat (keluar/masuk/penyesuaian)
-- **Purchase Requisition & Order** — Alur pembelian dari PR hingga PO
-- **Export XLS/CSV** — Data barang, stok, MR, dan histori approval dapat diexport
-- **Responsive** — Sidebar offcanvas di mobile, table horizontal scroll
-- **Role-based Access** — 6 role dengan hak akses masing-masing
+* Login dan manajemen pengguna
+* Pengajuan Material Request oleh karyawan
+* Persetujuan (approval) permintaan material
+* Manajemen data material
+* Monitoring stok barang
+* Riwayat permintaan material
+* Export data ke format Excel dan CSV
+* Responsive untuk desktop dan mobile
 
-## Role & Alur Approval
+## Role Pengguna
 
-| Role | Tugas Utama |
-|------|-------------|
-| **Admin** | Kelola user & barang |
-| **Karyawan** | Buat MR baru |
-| **Supervisor** | Approve/reject MR level pertama |
-| **Manager** | Approve/reject MR level kedua (anggaran) |
-| **Storekeeper** | Proses gudang (keluarkan stok / buat PR) |
-| **Purchasing** | Buat PO & update status penerimaan |
+| Role        | Deskripsi                                    |
+| ----------- | -------------------------------------------- |
+| Admin       | Mengelola data pengguna dan material         |
+| Karyawan    | Membuat permintaan material                  |
+| Supervisor  | Melakukan verifikasi dan approval permintaan |
+| Manager     | Menyetujui permintaan material               |
+| Storekeeper | Mengelola stok dan distribusi barang         |
 
-**Alur Status:** `draft → pending_supervisor → pending_manager → approved → completed`
+## Teknologi
 
-## Persyaratan
-
-- PHP 8.0+
-- MySQL / MariaDB
-- XAMPP / Laragon / server sejenis
+* PHP Native
+* MySQL
+* Bootstrap
+* JavaScript
+* HTML & CSS
 
 ## Instalasi
 
-1. Clone repositori ke `C:\xampp\htdocs\`:
-   ```bash
-   git clone https://github.com/username/repo.git material-req
-   ```
+1. Clone repository:
+
+```bash
+git clone https://github.com/username/material-request-system.git
+```
 
 2. Import database:
-   - Buka phpMyAdmin
-   - Buat database `material_req`
-   - Import `database/material_req.sql`
 
-3. Sesuaikan konfigurasi di `config/database.php` jika perlu
+* Buat database baru pada MySQL
+* Import file SQL yang tersedia pada folder database
 
-4. Jalankan di browser: `http://localhost/material-req/`
+3. Konfigurasi koneksi database pada file:
 
-## Akun Demo
+```php
+config/database.php
+```
 
-| Username | Password | Role |
-|----------|----------|------|
-| admin | 123456 | Administrator |
-| supervisor | 123456 | Supervisor |
-| manager | 123456 | Manager |
-| karyawan | 123456 | Karyawan |
-| storekeeper | 123456 | Storekeeper |
-| purchasing | 123456 | Purchasing |
+4. Jalankan aplikasi melalui browser:
+
+```text
+http://localhost/material-request-system
+```
 
 ## Struktur Database
 
-- `users` — Data pengguna
-- `items` — Master barang dengan stok
-- `material_requests` — Pengajuan permintaan barang
-- `purchase_requisitions` — Permintaan pembelian (dari gudang)
-- `purchase_orders` — Pesanan pembelian (oleh purchasing)
-- `stock_history` — Riwayat mutasi stok
+* users
+* materials
+* material_requests
+* approvals
+* stock_history
+
+## Tujuan Sistem
+
+Sistem ini dibuat untuk membantu proses pengelolaan permintaan material secara digital sehingga proses pengajuan, persetujuan, dan monitoring stok dapat dilakukan dengan lebih efektif dan terdokumentasi.
